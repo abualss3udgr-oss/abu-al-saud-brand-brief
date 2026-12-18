@@ -8,7 +8,7 @@ alter table public.brief_submissions enable row level security;
 create or replace function public.is_studio_admin() returns boolean language sql stable as $$ select coalesce((auth.jwt()->'app_metadata'->>'role')='studio_admin',false); $$;
 drop policy if exists "Public can submit briefs" on public.brief_submissions;
 drop policy if exists "Clients can submit their own briefs" on public.brief_submissions;
-create policy "Clients can submit their own briefs" on public.brief_submissions for insert to authenticated with check(user_id=auth.uid() and client_name is not null and length(trim(client_name))>0 and jsonb_typeof(answers)='object');
+create policy "Clients can submit their own briefs" on public.brief_submissions for insert to anon,authenticated with check(client_name is not null and length(trim(client_name))>0 and jsonb_typeof(answers)='object' and ((auth.uid() is null and user_id is null) or (auth.uid() is not null and user_id=auth.uid())));
 drop policy if exists "Authenticated users can read briefs" on public.brief_submissions;
 drop policy if exists "Studio admins can read briefs" on public.brief_submissions;
 drop policy if exists "Clients can read their own briefs" on public.brief_submissions;
@@ -17,7 +17,7 @@ create policy "Clients can read their own briefs" on public.brief_submissions fo
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('brief-uploads','brief-uploads',false,5242880,array['image/jpeg','image/png','image/webp']) on conflict(id) do update set public=false,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
 drop policy if exists "Public can upload brief reference images" on storage.objects;
 drop policy if exists "Clients can upload their own brief images" on storage.objects;
-create policy "Clients can upload their own brief images" on storage.objects for insert to authenticated with check(bucket_id='brief-uploads' and (storage.foldername(name))[1]=auth.uid()::text and lower(storage.extension(name)) in ('jpg','jpeg','png','webp') and array_length(storage.foldername(name),1)=3);
+create policy "Clients can upload their own brief images" on storage.objects for insert to anon,authenticated with check(bucket_id='brief-uploads' and lower(storage.extension(name)) in ('jpg','jpeg','png','webp') and ((auth.uid() is null and array_length(storage.foldername(name),1)=2) or (auth.uid() is not null and (storage.foldername(name))[1]=auth.uid()::text and array_length(storage.foldername(name),1)=3)));
 drop policy if exists "Authenticated can view brief reference images" on storage.objects;
 drop policy if exists "Studio admins can view brief reference images" on storage.objects;
 drop policy if exists "Clients can view their own brief images" on storage.objects;
