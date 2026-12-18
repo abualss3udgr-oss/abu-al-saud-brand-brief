@@ -136,3 +136,8 @@ html[dir="rtl"] .intro-copy p:not(.arabic){direction:rtl;text-align:right;font-f
   outline:2px solid #E5232E;
   outline-offset:3px;
 }
+
+
+/* Align designer subtitle with the wordmark edges */
+.wordmark-copy{display:inline-flex;flex-direction:column;align-items:stretch}
+.wordmark-copy small{width:100%;text-align:justify;text-align-last:justify;letter-spacing:1.4px}
