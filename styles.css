@@ -163,3 +163,11 @@ html[dir="rtl"] .intro-grid > .intro-copy p:not(.arabic){
 
 /* Slightly reduce the red period at the end of the main BRIEF heading */
 .intro h1 .red-period{font-size:.78em}
+
+/* Add breathing room around the lower divider and the controls beneath it */
+.cover-fields{padding-top:32px;padding-bottom:32px}
+.cover-controls{padding-top:24px;padding-bottom:24px}
+@media(max-width:580px){
+  .cover-fields{padding-top:24px;padding-bottom:24px}
+  .cover-controls{padding-top:20px;padding-bottom:20px}
+}
