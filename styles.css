@@ -232,3 +232,30 @@ html[dir="rtl"] input[type="date"]{
     min-height:50px;
   }
 }
+
+
+/* Custom branded calendar popup */
+.date-picker-wrap{position:relative;width:100%;display:flex;align-items:center}
+.date-picker-wrap .custom-date-input{width:100%;padding-inline-end:48px!important;cursor:pointer}
+.date-picker-trigger{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#777;display:grid;place-items:center;cursor:pointer;transition:background .18s,color .18s}
+.date-picker-trigger:hover,.date-picker-trigger[aria-expanded="true"]{background:#fff0f0;color:#E5232E}
+.date-picker-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.date-picker-popover{position:absolute;z-index:50;top:calc(100% + 9px);inset-inline-end:0;width:min(320px,calc(100vw - 40px));padding:16px;background:#fff;border:1px solid #e7dede;border-radius:15px;box-shadow:0 16px 42px rgba(23,23,23,.16);color:#171717;direction:rtl}
+.date-picker-popover[hidden]{display:none}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.calendar-head strong{font:700 14px var(--arabic),Arial,sans-serif;color:#171717}
+.calendar-month-nav{border:1px solid #eee5e5;background:#faf8f7;border-radius:7px;padding:7px 9px;color:#555;font:600 10px var(--arabic),Arial,sans-serif;cursor:pointer}
+.calendar-month-nav:hover{border-color:#E5232E;color:#B51220}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calendar-weekdays{margin-bottom:7px}
+.calendar-weekdays span{font:600 10px var(--arabic),Arial,sans-serif;color:#96918c;padding:5px 0}
+.calendar-day,.calendar-empty{height:35px;min-width:0}
+.calendar-day{border:0;border-radius:8px;background:transparent;color:#333;font:500 12px var(--arabic),Arial,sans-serif;cursor:pointer}
+.calendar-day:hover{background:#fff0f0;color:#B51220}
+.calendar-day.today{box-shadow:inset 0 0 0 1px #E5232E;color:#B51220}
+.calendar-day.selected{background:#E5232E;color:#fff;font-weight:700}
+.calendar-footer{display:flex;justify-content:space-between;border-top:1px solid #f0ece9;margin-top:12px;padding-top:10px}
+.calendar-footer button{border:0;background:transparent;color:#B51220;font:600 11px var(--arabic),Arial,sans-serif;padding:5px 8px;cursor:pointer}
+.calendar-footer button:hover{background:#fff0f0;border-radius:6px}
+html[dir="ltr"] .date-picker-popover{direction:ltr}
+@media(max-width:580px){.date-picker-popover{width:min(320px,calc(100vw - 36px))}}
