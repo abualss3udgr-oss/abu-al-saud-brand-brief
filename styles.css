@@ -141,6 +141,5 @@ html[dir="rtl"] .intro-copy p:not(.arabic){direction:rtl;text-align:right;font-f
 /* Keep the subtitle exactly as wide as the wordmark without adding spaces */
 .wordmark-copy{display:inline-flex;flex-direction:column;align-items:flex-start;white-space:nowrap}
 .wordmark-name{display:block;font:inherit;white-space:nowrap}
-.wordmark-copy small{display:block;width:max-content;margin-top:6px;font:700 12px/1 var(--font);letter-spacing:0;white-space:nowrap;transform-origin:left center}
+.wordmark-copy small{display:block;width:max-content;margin-top:6px;font:700 12px/1 var(--font);letter-spacing:0;white-space:nowrap;transform:none}
 html[dir="rtl"] .wordmark-copy{align-items:flex-start}
-html[dir="rtl"] .wordmark-copy small{transform-origin:right center}
