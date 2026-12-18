@@ -54,3 +54,44 @@ body{background:#171717;color:#f5f3f0}
 }
 
 /* ABU AL-SAUD editorial brand layer */:root{color-scheme:dark;--paper:#171717;--white:#fff;--ink:#F5F3F0;--muted:#AAA6A0;--line:#414141;--red:#E5232E;--deep-red:#B51220;--soft:#292929;--font:'Berlin Sans FB',Arial,sans-serif;--arabic:'Qahwa Arabic','Cairo',Arial,sans-serif}body{background:#171717;color:#F5F3F0;font-family:var(--arabic),Arial,sans-serif}.topline{background:#101010;color:#c8c4be;border-color:#303030}.top-ar{color:#aaa}.site-header,.page-footer{border-color:#414141;color:#c8c4be}.wordmark{gap:0}.wordmark-copy{font:800 16px/1.15 var(--font);letter-spacing:1px;color:#f5f3f0}.wordmark-copy small{display:block;margin-top:6px;font:600 9px var(--font);letter-spacing:2px;color:#aaa6a0}.intro h1{font-family:var(--font);letter-spacing:-4px}.intro h1 em{color:#c9c4bd}.intro-copy{border-inline-start:2px solid var(--red);border-inline-end:0;padding-inline-start:28px;padding-inline-end:0}.intro-copy h2{font-family:var(--font)}.intro-copy p,.intro-footer,.save-state{color:#aaa6a0}.cover-fields{border-color:#414141}.cover-fields label,.field label,.field legend{color:#f5f3f0}.cover-fields input,.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field textarea,.field select,.file-card input{background:#242424;color:#f5f3f0;border:1px solid #555;border-radius:7px}.cover-fields input{background:transparent;border:0;border-bottom:1px solid #555;border-radius:0}.workspace,.sidebar,.form-panel,.review{color:#f5f3f0}.sidebar{border-color:#414141}.nav-item{color:#c8c4be;border-radius:6px}.nav-item:hover,.nav-item.active{background:#302022;color:#fff}.nav-item.active{border-color:var(--red)}.progress-track{background:#414141}.progress-track i,.red-rule{background:var(--red)}.form-top,.section-heading,.review-section,.review-answer{border-color:#414141}.section-heading p,.review-head p,.review-answer p{color:#aaa6a0}.choice,.upload-box,.file-card{background:#222;border-color:#4a4a4a;color:#f5f3f0}.choice:has(input:checked){background:#351e20;border-color:var(--red)}.file-card button{background:#B51220}.secondary-btn,.lang-btn{border-color:#555;color:#f5f3f0;border-radius:7px}.primary-btn{background:#E5232E;color:#fff;border-color:#E5232E;border-radius:7px}.primary-btn:hover{background:#B51220;border-color:#B51220}.review-cover{background:#202020;color:#fff;border:1px solid #414141;border-inline-start:4px solid #E5232E}.submit-panel{background:#222;border-color:#414141;color:#f5f3f0}.cloud-status{margin:12px 0;padding:10px 13px;background:#222;color:#bbb;border-inline-start:3px solid #d39a43;font-size:10px}.cloud-status.is-ready{border-color:#5b9c6b}.cloud-status.is-warning{border-color:#d39a43}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #E5232E;outline-offset:3px}html[dir=rtl] .workspace{direction:rtl;grid-template-columns:250px minmax(0,1fr)}html[dir=rtl] .sidebar{border-right:0;border-left:1px solid #414141;padding-right:0;padding-left:25px}html[dir=rtl] .nav-item{text-align:right}@media(max-width:900px){.workspace{grid-template-columns:1fr;gap:22px}.sidebar{border:0!important;border-bottom:1px solid #414141;padding:0 0 18px!important}.sidebar nav{display:flex;overflow-x:auto;gap:7px}.nav-item{min-width:145px}.intro-grid{grid-template-columns:1fr;gap:28px}}@media(max-width:580px){.shell{padding:0 16px}.topline{padding:0 16px}.site-header{height:68px}.header-right{gap:8px}.intro h1{font-size:58px;letter-spacing:-3px}.cover-fields{grid-template-columns:1fr;gap:15px}.fields-grid{grid-template-columns:1fr}.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form-actions #stepHint{grid-column:1/-1;grid-row:1}.form-actions button{width:100%;padding:12px 8px}.review-head{display:block}.review-actions{display:grid;grid-template-columns:1fr}.review-actions button{width:100%}.review-answer{grid-template-columns:1fr;gap:3px}.submit-panel{display:grid;gap:15px}.submit-panel button{width:100%}}@page{size:A4;margin:16mm 14mm}@media print{body{background:#fff!important;color:#111!important}.topline,.site-header,.sidebar,.form-panel,.page-footer,.review-actions,.submit-panel,.submit-message,.cloud-status{display:none!important}.shell{max-width:none;padding:0 12mm}.review{display:block!important;padding:0}.review-head{border:0;padding:0 0 8mm}.review-cover{background:#171717!important;color:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.review-answer{break-inside:avoid;color:#111!important}.review-answer p{color:#333}.review-section-title h2{color:#111}}
+/* Final readable type scale and consistent Abu Al-Saud controls */
+body{font-size:16px}
+.topline{font-size:10px;min-height:36px}
+.wordmark-copy{font-size:17px}
+.wordmark-copy small{font-size:10px}
+.intro-copy h2{font-size:clamp(24px,2.2vw,30px);line-height:1.35}
+.intro-copy p,.arabic{font-size:15px!important;line-height:1.9}
+.cover-fields label,.field label,.field legend{font-size:14px;line-height:1.6}
+.cover-fields input,.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field textarea,.field select{font-size:15px;min-height:48px;padding:13px 15px}
+.field textarea{min-height:125px;line-height:1.8}
+.section-heading h1{font-size:clamp(30px,3.4vw,42px);letter-spacing:0;line-height:1.35}
+.section-heading p{font-size:14px;line-height:1.8}
+.nav-item{font-size:13px;min-height:44px;padding:10px 12px}
+.nav-item b{font-size:11px}
+.form-top{font-size:11px}
+.live-save,.form-actions span,.sidebar-note{font-size:12px}
+.primary-btn,.secondary-btn,.lang-btn{font-family:var(--arabic),Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:0;min-height:46px;padding:12px 19px;border-radius:8px}
+.primary-btn span{font-size:18px}
+.choice{font-size:13px!important;min-height:48px;line-height:1.6;padding:11px 14px}
+.review-head h1{font-size:clamp(30px,4vw,42px);letter-spacing:0}
+.review-head p,.submit-panel p{font-size:14px;line-height:1.8}
+.review-section-title h2{font-size:19px}
+.review-answer{font-size:13px;line-height:1.8}
+.review-answer p{font-size:13px}
+.submit-panel h2{font-size:20px}
+.admin-wrap{font-family:var(--arabic),Arial,sans-serif}
+.admin-heading h1{font-size:clamp(30px,4vw,42px);line-height:1.4}
+.admin-heading p,.admin-card>p{font-size:14px;line-height:1.8;color:#aaa6a0}
+.admin-card{border-radius:12px;padding:26px}
+.admin-form label{font-size:13px;line-height:1.6}
+.admin-form input,.admin-toolbar input,.admin-toolbar select{font:14px var(--arabic),Arial,sans-serif;min-height:46px;border-radius:8px}
+.admin-row{border-radius:10px;padding:18px}
+.admin-row h3{font-size:16px}
+.admin-row p{font-size:12px;line-height:1.7}
+.admin-row button,.admin-actions button{font-family:var(--arabic),Arial,sans-serif;font-size:13px}
+.detail-item{border-radius:9px;padding:15px}
+.detail-item b{font-size:12px}
+.detail-item p{font-size:13px;line-height:1.8}
+.detail-files a{font-size:12px;border-radius:8px}
+.admin-empty{font-size:14px}
+@media(max-width:580px){.intro-copy p,.arabic{font-size:14px!important}.field label,.field legend{font-size:13px}.admin-card{padding:17px}.admin-toolbar{gap:8px}}
