@@ -1,9 +1,52 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>حساب العميل | ABU AL-SAUD</title><link rel="stylesheet" href="styles.css">
 <style>
-.portal{width:min(960px,calc(100% - 32px));margin:42px auto 70px}.head{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:22px}.head h1{font-size:clamp(28px,5vw,44px);margin:8px 0}.card{margin-top:22px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#202020}.form{display:grid;gap:13px;max-width:460px;margin-top:18px}.form label{display:grid;gap:7px;color:#c9c4bd;font-size:12px}.form input{min-height:45px;padding:10px 13px;border:1px solid #4a4a4a;border-radius:6px;background:#171717;color:var(--ink)}.msg{margin-top:13px;color:#f1cf91;font-size:12px;line-height:1.8}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.list{display:grid;gap:10px;margin-top:18px}.item{padding:16px;border:1px solid var(--line);border-radius:8px;background:#242424}.item h3{margin:0 0 6px}.item p{margin:0 0 12px;color:var(--muted);font-size:11px}.detail{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer{padding:12px;border:1px solid var(--line);border-radius:7px;min-width:0}.answer b{display:block;color:#ff8d91;font-size:11px;margin-bottom:7px}.answer p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.files{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.files a{padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}.hidden{display:none!important}@media(max-width:640px){.portal{margin-top:24px}.head{align-items:flex-start;flex-direction:column}.card{padding:17px}.answers{grid-template-columns:1fr}}
+:root{--portal-red:#e5232e;--portal-bg:#f5f3f0}
+body{background:radial-gradient(circle at 12% 8%,rgba(229,35,46,.12),transparent 30%),#171717}
+.portal{width:min(1040px,calc(100% - 36px));margin:48px auto 76px}
+.head{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 32px;border:1px solid #343434;border-radius:16px;background:linear-gradient(125deg,#242424,#1c1c1c)}
+.head:after{content:"";position:absolute;inset-inline-end:-55px;bottom:-110px;width:270px;height:270px;border:1px solid rgba(229,35,46,.25);border-radius:50%;box-shadow:0 0 0 24px rgba(229,35,46,.035),0 0 0 50px rgba(229,35,46,.025);pointer-events:none}
+.head>div,.head>a{position:relative;z-index:1}
+.head h1{font-size:clamp(30px,5vw,46px);margin:12px 0 8px;letter-spacing:0}
+.head p{margin:0;color:#aaa;font-size:13px;line-height:1.9}
+.head .eyebrow{color:#ff777d;letter-spacing:1.5px;font-size:10px;font-weight:800}
+.head .secondary-btn{white-space:nowrap}
+.card{position:relative;margin-top:22px;padding:clamp(22px,4vw,36px);border:1px solid #383838;border-radius:16px;background:linear-gradient(145deg,#242424,#1d1d1d);box-shadow:0 18px 55px rgba(0,0,0,.18)}
+#auth{max-width:760px;margin:26px auto 0}
+.auth-intro{display:flex;gap:15px;align-items:flex-start;margin-bottom:24px}
+.auth-icon{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:13px;background:rgba(229,35,46,.13);color:#ff737a;font-size:22px}
+#authTitle{font-size:25px;margin:0 0 7px}
+#authIntro{color:#aaa;font-size:13px;line-height:1.9;margin:0}
+.form{display:grid;gap:15px;max-width:520px;margin-top:20px}
+.form label{display:grid;gap:8px;color:#dedbd7;font-size:12px;font-weight:650}
+.form input{width:100%;min-height:49px;padding:12px 14px;border:1px solid #484848;border-radius:9px;background:#171717;color:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.form input:focus{border-color:#e5232e;box-shadow:0 0 0 3px rgba(229,35,46,.13)}
+.form button{min-height:49px;border-radius:9px}
+.auth-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.auth-switch button{color:#ff777d}
+.msg{margin-top:14px;color:#f1cf91;font-size:12px;line-height:1.9}
+.guest-note{display:flex;gap:12px;align-items:flex-start;margin-top:25px;padding:16px 17px;border:1px solid rgba(229,35,46,.25);border-radius:11px;background:rgba(229,35,46,.065)}
+.guest-note .note-mark{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(229,35,46,.16);color:#ff777d;font-weight:800}
+.guest-note strong{display:block;color:#f5f1ed;font-size:12px;margin-bottom:4px}
+.guest-note p{margin:0;color:#aaa;font-size:11px;line-height:1.9}
+.guest-note a{color:#ff777d;text-decoration:underline;text-underline-offset:3px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list{display:grid;gap:10px;margin-top:18px}
+.item{padding:17px;border:1px solid #3c3c3c;border-radius:10px;background:#242424}
+.item h3{margin:0 0 6px}
+.item p{margin:0 0 12px;color:#aaa;font-size:11px}
+.detail{margin-top:20px;padding-top:18px;border-top:1px solid #444}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer{padding:13px;border:1px solid #414141;border-radius:9px;min-width:0;background:#202020}
+.answer b{display:block;color:#ff858a;font-size:11px;margin-bottom:7px}
+.answer p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#e8e5e1}
+.files{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.files a{padding:9px 12px;border:1px solid #494949;border-radius:7px;font-size:11px}
+.empty{padding:28px;text-align:center;color:#aaa;border:1px dashed #555;border-radius:10px}
+.hidden{display:none!important}
+@media(max-width:640px){.portal{margin:20px auto 48px}.head{align-items:flex-start;flex-direction:column;padding:23px 20px}.head .secondary-btn{width:100%;text-align:center}.card{padding:20px 17px}.answers{grid-template-columns:1fr}#authTitle{font-size:22px}}
 </style></head><body><main class="portal">
 <header class="head"><div><div class="eyebrow">ABU AL-SAUD · VISUAL IDENTITY DESIGNER</div><h1>حساب العميل<span class="red-period">.</span></h1><p>تابع بريفات الهوية التي أرسلتها إلى الاستوديو.</p></div><a class="secondary-btn" href="./">العودة إلى البريف</a></header>
-<section id="auth" class="card"><h2 id="authTitle">تسجيل الدخول</h2><p id="authIntro">سجّل الدخول للوصول إلى بريفاتك ومرفقاتك.</p><form id="authForm" class="form"><label id="nameWrap" class="hidden">الاسم الكامل<input id="fullName" autocomplete="name"></label><label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button id="authBtn" class="primary-btn" type="submit">تسجيل الدخول</button></form><div class="tools" style="margin-top:14px"><button id="toggle" class="text-btn" type="button">إنشاء حساب جديد</button><button id="forgot" class="text-btn" type="button">نسيت كلمة المرور؟</button></div><div id="authMsg" class="msg" role="status"></div></section>
+<section id="auth" class="card"><div class="auth-intro"><div class="auth-icon" aria-hidden="true">✦</div><div><h2 id="authTitle">تسجيل الدخول</h2><p id="authIntro">سجّل الدخول للوصول إلى بريفاتك ومرفقاتك.</p></div></div><form id="authForm" class="form"><label id="nameWrap" class="hidden">الاسم الكامل<input id="fullName" autocomplete="name"></label><label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button id="authBtn" class="primary-btn" type="submit">تسجيل الدخول</button></form><div class="auth-switch"><button id="toggle" class="text-btn" type="button">إنشاء حساب جديد</button><button id="forgot" class="text-btn" type="button">نسيت كلمة المرور؟</button></div><div id="authMsg" class="msg" role="status"></div><aside class="guest-note"><span class="note-mark">!</span><div><strong>تقدر تبعت البريف من غير ما تسجل حساب.</strong><p>لكن إنشاء حساب أو تسجيل الدخول يتيح لك متابعة البريفات التي ترسلها وأنت مسجل، والرجوع إليها لاحقًا من أي جهاز. البريفات المرسلة بدون حساب لن تُضاف تلقائيًا إلى سجل حسابك.</p><a href="./">العودة وإرسال البريف بدون تسجيل</a></div></aside></section>
 <section id="account" class="card hidden"><div class="tools" style="justify-content:space-between"><div><h2>بريفاتي</h2><p id="emailLabel" class="save-state"></p></div><button id="logout" class="secondary-btn" type="button">تسجيل الخروج</button></div><div class="tools" style="margin-top:14px"><a href="./" class="primary-btn">إرسال بريف جديد</a><button id="refresh" class="secondary-btn" type="button">تحديث القائمة</button></div><div id="list" class="list"></div><div id="detail" class="detail hidden"></div><div id="accountMsg" class="msg" role="status"></div></section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="client.js"></script></body></html>
