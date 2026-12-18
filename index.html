@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0"><meta name="description" content="Brand Identity Brief — Client onboarding questionnaire">
+  <title>ABU AL-SAUD | Brand Identity Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><span class="red-dot"></span><span>BRAND IDENTITY BRIEF</span><span class="top-ar" dir="rtl">موجز هوية العلامة التجارية</span></div>
+  <main class="shell">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Brand Identity Brief home"><span class="mark">AS<span>.</span></span><span class="wordmark-copy">ABU AL-SAUD<br>VISUAL IDENTITY DESIGNER</span></a>
+      <div class="header-right"><span class="save-state" id="saveState"><i></i> محفوظ على هذا الجهاز</span><button class="lang-btn" id="langToggle" type="button">English</button></div>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="eyebrow"><span>CLIENT ONBOARDING</span><span class="eyebrow-ar" dir="rtl">استمارة بدء المشروع</span></div>
+      <div class="intro-grid">
+        <div><h1>BRAND<br><em>IDENTITY</em><br>BRIEF<span class="red-period">.</span></h1><div class="red-rule"></div></div>
+        <div class="intro-copy"><h2>Let’s build something<br>meaningful together.</h2><p>This brief is the starting point of our work together. Take your time, answer as openly as you can, and skip anything that does not apply. The more we understand about your business, the stronger the identity we can build.</p><p class="arabic" dir="rtl">هذا الموجز هو نقطة البداية لعملنا معاً. خذ وقتك في الإجابة بأكبر قدر من الصراحة، وتجاوز أي سؤال لا ينطبق عليك. كلما فهمنا عملك أكثر، أصبحت الهوية التي نصممها أقوى.</p></div>
+      </div>
+      <div class="cover-fields">
+        <label><span>CLIENT / BRAND NAME</span><input data-field="cover_brand" placeholder="Your brand name"></label>
+        <label><span>PREPARED BY (DESIGNER / STUDIO)</span><input data-field="prepared_by" placeholder="Designer or studio name"></label>
+        <label><span>PROJECT DATE</span><input data-field="project_date" type="date"></label>
+      </div>
+      <div class="intro-footer"><span>Take your time. Your progress is saved automatically.</span><span dir="rtl">يتم حفظ تقدمك تلقائياً على هذا الجهاز.</span></div>
+      <div class="cover-controls"><button class="primary-btn start-btn" id="startBtn">ابدأ تعبئة البريف <span>←</span></button><button class="text-btn reset-btn" id="resetBtn" type="button">مسح المسودة والبدء من جديد</button></div>
+    </section>
+
+    <section class="workspace hidden" id="workspace">
+      <aside class="sidebar">
+        <div class="side-label">YOUR BRIEF <span dir="rtl">موجزك</span></div>
+        <div class="progress-wrap"><div class="progress-meta"><b id="progressPercent">0%</b><span>COMPLETED</span></div><div class="progress-track"><i id="progressBar"></i></div></div>
+        <nav id="sectionNav" aria-label="Brief sections"></nav>
+        <div class="sidebar-note"><span class="red-dot"></span><span>Your answers are saved automatically.</span></div>
+      </aside>
+      <section class="form-panel">
+        <div class="form-top"><span id="sectionCount">01 / 11</span><div><span class="live-save">● AUTO-SAVED</span><button class="text-btn" id="backCover">← Cover</button></div></div>
+        <div id="sectionContent"></div>
+        <div class="form-actions"><button class="secondary-btn" id="prevBtn">← Previous</button><span id="stepHint">You can skip any question that does not apply.</span><button class="primary-btn" id="nextBtn">NEXT SECTION <span>→</span></button></div>
+      </section>
+    </section>
+
+    <section class="review hidden" id="review">
+      <div class="review-head"><div><div class="eyebrow">SUBMISSION PREVIEW · FINAL REVIEW</div><h1>Your brand brief<span class="red-period">.</span></h1><p>Review your answers before submitting. You can still go back and make changes.</p></div><div class="review-actions"><button class="secondary-btn" id="editBtn">← Edit answers</button><button class="primary-btn" id="printBtn">DOWNLOAD / PRINT PDF ↗</button></div></div>
+      <div id="reviewContent" class="review-content"></div>
+      <div class="submit-panel"><div><h2>Ready to send your brief?</h2><p>Your responses will be submitted to the design studio.</p></div><button class="primary-btn" id="submitBtn">SUBMIT BRIEF <span>→</span></button></div>
+      <div id="submitMessage" class="submit-message" role="status"></div>
+    </section>
+
+    <footer class="page-footer"><span>CONFIDENTIAL · FOR PROJECT USE ONLY</span><span>BRAND IDENTITY BRIEF</span><span dir="rtl">سري · للاستخدام في المشروع فقط</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
