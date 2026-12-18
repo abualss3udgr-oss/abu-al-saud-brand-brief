@@ -12,12 +12,25 @@ body{background:radial-gradient(circle at 12% 8%,rgba(229,35,46,.12),transparent
 .head .eyebrow{color:#ff777d;letter-spacing:1.5px;font-size:10px;font-weight:800}
 .head .secondary-btn{white-space:nowrap}
 .card{position:relative;margin-top:22px;padding:clamp(22px,4vw,36px);border:1px solid #383838;border-radius:16px;background:linear-gradient(145deg,#242424,#1d1d1d);box-shadow:0 18px 55px rgba(0,0,0,.18)}
-#auth{max-width:760px;margin:26px auto 0}
-.auth-intro{display:flex;gap:15px;align-items:flex-start;margin-bottom:24px}
-.auth-icon{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:13px;background:rgba(229,35,46,.13);color:#ff737a;font-size:22px}
-#authTitle{font-size:25px;margin:0 0 7px}
+#auth{width:min(100%,510px);margin:38px auto 0;padding:clamp(24px,5vw,42px);border-color:#393333;background:linear-gradient(155deg,rgba(42,36,36,.98),rgba(25,25,25,.99));box-shadow:0 28px 90px rgba(0,0,0,.38),0 0 55px rgba(229,35,46,.055)}
+.auth-intro{display:block;text-align:center;margin:0 auto 25px}
+.auth-icon{width:58px;height:58px;margin:0 auto 17px;display:grid;place-items:center;border:1px solid rgba(229,35,46,.25);border-radius:18px;background:linear-gradient(145deg,rgba(229,35,46,.2),rgba(229,35,46,.06));color:#ff737a;font-size:25px;box-shadow:0 8px 28px rgba(229,35,46,.09)}
+#authTitle{font-size:27px;margin:0 0 8px;color:#fff}
 #authIntro{color:#aaa;font-size:13px;line-height:1.9;margin:0}
-.form{display:grid;gap:15px;max-width:520px;margin-top:20px}
+.google-btn{width:100%;min-height:51px;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid #555;border-radius:10px;background:#f8f8f8;color:#242424;font:700 13px inherit;cursor:pointer;transition:transform .2s,background .2s}
+.google-btn:hover{background:#fff;transform:translateY(-1px)}
+.google-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.google-mark{width:19px;height:19px;display:block}
+.auth-divider{display:flex;align-items:center;gap:13px;margin:21px 0;color:#888;font-size:11px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#414141}
+.form{display:grid;gap:15px;max-width:none;margin-top:0}
+.form label{font-size:12px}
+.form input{min-height:51px;border-radius:10px}
+.form button{min-height:51px;border-radius:10px}
+.auth-switch{justify-content:center}
+#authMsg{text-align:center;min-height:20px}
+.guest-note{margin-top:28px;background:rgba(255,255,255,.025);border-color:#414141}
+@media(max-width:640px){#auth{margin-top:22px;padding:25px 19px}.auth-icon{width:52px;height:52px}#authTitle{font-size:24px}}
 .form label{display:grid;gap:8px;color:#dedbd7;font-size:12px;font-weight:650}
 .form input{width:100%;min-height:49px;padding:12px 14px;border:1px solid #484848;border-radius:9px;background:#171717;color:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
 .form input:focus{border-color:#e5232e;box-shadow:0 0 0 3px rgba(229,35,46,.13)}
@@ -47,6 +60,6 @@ body{background:radial-gradient(circle at 12% 8%,rgba(229,35,46,.12),transparent
 @media(max-width:640px){.portal{margin:20px auto 48px}.head{align-items:flex-start;flex-direction:column;padding:23px 20px}.head .secondary-btn{width:100%;text-align:center}.card{padding:20px 17px}.answers{grid-template-columns:1fr}#authTitle{font-size:22px}}
 </style></head><body><main class="portal">
 <header class="head"><div><h1>مساحتي<span class="red-period">.</span></h1><p>كل بريفاتك ومشاريع هويتك في مكان واحد.</p></div><a class="secondary-btn" href="./">العودة إلى البريف</a></header>
-<section id="auth" class="card"><div class="auth-intro"><div class="auth-icon" aria-hidden="true">✦</div><div><h2 id="authTitle">تسجيل الدخول</h2><p id="authIntro">سجّل الدخول للوصول إلى بريفاتك ومرفقاتك.</p></div></div><form id="authForm" class="form"><label id="nameWrap" class="hidden">الاسم الكامل<input id="fullName" autocomplete="name"></label><label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button id="authBtn" class="primary-btn" type="submit">تسجيل الدخول</button></form><div class="auth-switch"><button id="toggle" class="text-btn" type="button">إنشاء حساب جديد</button><button id="forgot" class="text-btn" type="button">نسيت كلمة المرور؟</button></div><div id="authMsg" class="msg" role="status"></div><aside class="guest-note"><span class="note-mark">!</span><div><strong>تقدر تبعت البريف من غير ما تسجل حساب.</strong><p>لكن إنشاء حساب أو تسجيل الدخول يتيح لك متابعة البريفات التي ترسلها وأنت مسجل، والرجوع إليها لاحقًا من أي جهاز. البريفات المرسلة بدون حساب لن تُضاف تلقائيًا إلى سجل حسابك.</p><a href="./">العودة وإرسال البريف بدون تسجيل</a></div></aside></section>
+<section id="auth" class="card"><div class="auth-intro"><div class="auth-icon" aria-hidden="true">✦</div><div><h2 id="authTitle">تسجيل الدخول</h2><p id="authIntro">سجّل الدخول للوصول إلى بريفاتك ومرفقاتك.</p></div></div><button id="googleBtn" class="google-btn" type="button"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.73 7.18l7.62 5.91c4.45-4.11 7.18-10.16 7.18-17.56z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 43.62 14.62 48 24 48z"/></svg>المتابعة باستخدام Google</button><div class="auth-divider"><span>أو باستخدام البريد الإلكتروني</span></div><form id="authForm" class="form"><label id="nameWrap" class="hidden">الاسم الكامل<input id="fullName" autocomplete="name"></label><label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button id="authBtn" class="primary-btn" type="submit">تسجيل الدخول</button></form><div class="auth-switch"><button id="toggle" class="text-btn" type="button">إنشاء حساب جديد</button><button id="forgot" class="text-btn" type="button">نسيت كلمة المرور؟</button></div><div id="authMsg" class="msg" role="status"></div><aside class="guest-note"><span class="note-mark">!</span><div><strong>تقدر تبعت البريف من غير ما تسجل حساب.</strong><p>لكن إنشاء حساب أو تسجيل الدخول يتيح لك متابعة البريفات التي ترسلها وأنت مسجل، والرجوع إليها لاحقًا من أي جهاز. البريفات المرسلة بدون حساب لن تُضاف تلقائيًا إلى سجل حسابك.</p><a href="./">العودة وإرسال البريف بدون تسجيل</a></div></aside></section>
 <section id="account" class="card hidden"><div class="tools" style="justify-content:space-between"><div><h2>بريفاتي</h2><p id="emailLabel" class="save-state"></p></div><button id="logout" class="secondary-btn" type="button">تسجيل الخروج</button></div><div class="tools" style="margin-top:14px"><a href="./" class="primary-btn">إرسال بريف جديد</a><button id="refresh" class="secondary-btn" type="button">تحديث القائمة</button></div><div id="list" class="list"></div><div id="detail" class="detail hidden"></div><div id="accountMsg" class="msg" role="status"></div></section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="client.js"></script></body></html>
