@@ -1,27 +1,16 @@
-# ABU AL-SAUD — Brand Identity Brief
-
-Arabic-first, responsive client onboarding brief with 11 sections, local autosave, IndexedDB reference uploads, review/print-to-PDF, optional Supabase submission, and a private studio dashboard.
+# ABU AL-SAUD — Interactive Brand Identity Brief
+Arabic-first bilingual client onboarding with 11 questionnaire sections, local autosave, IndexedDB image references, review, browser print-to-PDF, JSON export, optional Supabase submission, and a role-restricted studio dashboard.
 
 ## Run locally
-Open `index.html` or serve this folder with a static server. Supabase features require `config.js` setup.
+Serve this directory with a static HTTP server. Opening index.html directly may restrict browser storage APIs.
 
-## Supabase setup
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in SQL Editor.
-3. Put the Project URL and browser-safe Publishable key into `config.js` (`supabaseAnonKey` is the existing variable name used by the client code).
-4. Create your studio Auth user. Do not expose secret/service-role keys in browser files.
-5. Ensure signup is disabled after creating your own account, and review RLS policies before public launch.
+## Supabase
+- config.js contains the project URL and browser-safe Publishable key. Publishable keys are intended to be public; never put a Secret/service_role key in frontend files.
+- Run supabase/schema.sql in Supabase SQL Editor.
+- In Supabase Dashboard → Authentication → Users, set the studio account app_metadata to {"role":"studio_admin"}. Do not use user_metadata for authorization.
+- Only studio_admin accounts can read submissions and private image objects. Public visitors can submit briefs and upload reference images.
+- Add CAPTCHA / edge-function rate limiting before broad public distribution.
 
-## Deploy to Vercel
-Upload this folder using Vercel's supported deployment workflow or connect its Git repository. `index.html` is at the project root; no build step is required. The `vercel.json` contains static hosting headers.
+Draft answers save in localStorage and image blobs in IndexedDB on the current browser/device. Cloud success is shown only after Supabase confirms the insert. If cloud configuration is unavailable, local drafting, navigation, language switching, print and JSON export remain available.
 
-## Data and limitations
-- Text responses and section position save in localStorage on the same browser/device.
-- Image blobs save in IndexedDB on the same browser/device until successful submission.
-- On submit, attachments upload to the private Supabase Storage bucket and the brief row is inserted into `brief_submissions`.
-- If Supabase is not configured, the app explicitly reports that online submission is unavailable; it does not claim central delivery.
-- PDF export uses the browser print dialog; select “Save as PDF”.
-- Qahwa Arabic and Berlin Sans FB font files were not supplied. The CSS requests these fonts first and falls back to Cairo/Arial. Add licensed font files to `assets/fonts` and define `@font-face` to ensure exact typography.
-- Add CAPTCHA/rate limiting before public distribution.
-
-See `FUNCTIONALITY-AUDIT.md` for inspected areas, fixes, tests and remaining limitations.
+PDF export uses the browser print dialog; choose Save as PDF. Arabic shaping and font output depend on browser-loaded or installed fonts. Qahwa Arabic and Berlin Sans FB are referenced but their original licensed font files were not in the repository. Cairo is loaded as an Arabic fallback. The original logo and reference PDF were also not found in the repository or searched file library; the UI therefore uses the saved palette and a typographic name treatment instead of fabricating a logo.
