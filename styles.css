@@ -144,7 +144,7 @@ html[dir="rtl"] .intro-copy p:not(.arabic){direction:rtl;text-align:right;font-f
 .wordmark-copy small{display:block;width:max-content;margin-top:6px;font:600 9px var(--font);letter-spacing:2px;color:#aaa6a0;white-space:nowrap;transform:none}
 html[dir="rtl"] .wordmark-copy{align-items:flex-start}
 
-/* Arabic intro copy: red text, aligned to the project-form label edge */
+/* Arabic intro copy: preserve original colors and align to the project-form label edge */
 html[dir="rtl"] .intro-grid > .intro-copy{
   justify-self:end;
   width:min(100%,440px);
@@ -152,7 +152,6 @@ html[dir="rtl"] .intro-grid > .intro-copy{
 }
 html[dir="rtl"] .intro-grid > .intro-copy h2,
 html[dir="rtl"] .intro-grid > .intro-copy p:not(.arabic){
-  color:#E5232E;
   text-align:right;
 }
 @media(max-width:580px){
