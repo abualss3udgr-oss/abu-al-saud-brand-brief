@@ -171,3 +171,10 @@ html[dir="rtl"] .intro-grid > .intro-copy p:not(.arabic){
   .cover-fields{padding-top:24px;padding-bottom:24px}
   .cover-controls{padding-top:20px;padding-bottom:20px}
 }
+
+/* Remove the divider below the project fields and lower the continue button */
+.cover-fields{border-bottom:0}
+.cover-controls{padding-top:38px}
+@media(max-width:580px){
+  .cover-controls{padding-top:30px}
+}
