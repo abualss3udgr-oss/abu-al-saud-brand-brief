@@ -56,7 +56,7 @@
   }
   function renderNav(){ $('#sectionNav').innerHTML=sections.map((s,i)=>`<button class="nav-item ${i===current?'active':''} ${sectionDone(i)?'done':''}" data-goto="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${isArabic?s.ar:s.title}</span><i>${sectionDone(i)?'✓':''}</i></button>`).join(''); }
   function sectionDone(i){return sections[i].fields.some(f=>{const v=val(f[1]);return Array.isArray(v)?v.length>0:!!v})}
-  function renderSection(){const s=sections[current];$('#sectionCount').textContent=`${String(current+1).padStart(2,'0')} / ${String(sections.length).padStart(2,'0')}`;$('#sectionContent').innerHTML=`<div class="section-heading"><div class="section-kicker">${isArabic?'القسم':'SECTION'} ${String(current+1).padStart(2,'0')}</div><h1>${isArabic?s.ar:s.title}</h1><p>${isArabic?s.arDesc:s.desc}</p><div class="red-rule"></div></div><div class="fields-grid">${s.fields.map(fieldHTML).join('')}</div>`;$('#prevBtn').disabled=current===0;$('#nextBtn').innerHTML=current===sections.length-1?(isArabic?'مراجعة البريف':'REVIEW YOUR BRIEF')+' <span></span>':(isArabic?'القسم التالي':'NEXT SECTION')+' <span></span>';renderNav();updateProgress();renderImagePreviews();}
+  function renderSection(){const s=sections[current];$('#sectionCount').textContent=`${String(current+1).padStart(2,'0')} / ${String(sections.length).padStart(2,'0')}`;$('#sectionContent').innerHTML=`<div class="section-heading"><div class="section-kicker">${isArabic?'القسم':'SECTION'} ${String(current+1).padStart(2,'0')}</div><h1>${isArabic?s.ar:s.title}</h1><p>${isArabic?s.arDesc:s.desc}</p><div class="red-rule"></div></div><div class="fields-grid">${s.fields.map(fieldHTML).join('')}</div>`;const deliveryDate=$('#f_delivery_date');if(deliveryDate)initDatePicker(deliveryDate,'delivery');$('#prevBtn').disabled=current===0;$('#nextBtn').innerHTML=current===sections.length-1?(isArabic?'مراجعة البريف':'REVIEW YOUR BRIEF')+' <span></span>':(isArabic?'القسم التالي':'NEXT SECTION')+' <span></span>';renderNav();updateProgress();renderImagePreviews();}
   function updateProgress(){const count=sections.filter((s,i)=>sectionDone(i)).length;$('#progressPercent').textContent=Math.round(count/sections.length*100)+'%';$('#progressBar').style.width=(count/sections.length*100)+'%';}
   function showWorkspace(){ $('#intro').classList.add('hidden');$('#workspace').classList.remove('hidden');$('#review').classList.add('hidden');renderSection();window.scrollTo({top:0,behavior:'smooth'}); }
   function updateField(el){const key=el.dataset.key;if(!key)return;if(el.type==='checkbox'&&el.closest('fieldset')){const all=[...document.querySelectorAll(`input[data-key="${key}"]:checked`)].map(x=>x.value);draft.answers[key]=all;}else if(el.type==='checkbox')draft.answers[key]=el.checked;else if(el.type==='radio'){if(el.checked)draft.answers[key]=el.value;}else draft.answers[key]=el.value;saveDraft();renderNav();updateProgress();}
@@ -75,15 +75,15 @@
   function formatSize(n){return n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(2)+' MB';}
 
   // Branded calendar replaces the browser-native date popup.
-  function initProjectDatePicker(){
-    const input=$('[data-field="project_date"]');
-    if(!input)return;
-    input.type='text';input.readOnly=true;input.placeholder=isArabic?'اختر تاريخ المشروع':'Choose project date';
+  function initDatePicker(input,fieldName='project'){
+    if(!input||input.closest('.date-picker-wrap'))return;
+    const fieldLabel=fieldName==='delivery'?(isArabic?'تاريخ التسليم المتوقع':'Expected delivery date'):(isArabic?'تاريخ المشروع':'Project date');
+    input.type='text';input.readOnly=true;input.placeholder=isArabic?'اختر التاريخ':'Choose date';
     input.classList.add('custom-date-input');
     const wrap=document.createElement('div');wrap.className='date-picker-wrap';
     input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
     const trigger=document.createElement('button');trigger.type='button';trigger.className='date-picker-trigger';trigger.setAttribute('aria-label',isArabic?'فتح التقويم':'Open calendar');trigger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg>';wrap.appendChild(trigger);
-    const pop=document.createElement('div');pop.className='date-picker-popover';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label',isArabic?'اختيار تاريخ المشروع':'Choose project date');wrap.appendChild(pop);
+    const pop=document.createElement('div');pop.className='date-picker-popover';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label',fieldLabel);wrap.appendChild(pop);
     let view=new Date();const current=()=>input.value?new Date(input.value+'T12:00:00'):new Date();
     function draw(){
       const year=view.getFullYear(),month=view.getMonth();
@@ -117,7 +117,7 @@
     document.addEventListener('click',e=>{if(!wrap.contains(e.target))close();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   }
-  initProjectDatePicker();
+  initDatePicker($('[data-field="project_date"]'),'project');
 
   document.querySelectorAll('[data-field]').forEach(el=>{el.value=val(el.dataset.field);const save=()=>{draft.answers[el.dataset.field]=el.value;saveDraft();};el.addEventListener('input',save);el.addEventListener('change',save);});
   applyLanguage();$('#exportBtn').addEventListener('click',exportBrief);
