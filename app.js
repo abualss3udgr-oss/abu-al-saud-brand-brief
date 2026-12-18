@@ -73,6 +73,52 @@
   async function restoreFiles(){try{const db=await openDB();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction('images','readonly');const req=tx.objectStore('images').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});rows.forEach(x=>fileCache.set(x.id,x.blob));}catch(e){console.warn('Saved reference images could not be restored.',e);}}
   function renderImagePreviews(){document.querySelectorAll('[data-preview-id]').forEach(img=>{const blob=fileCache.get(img.dataset.previewId);if(blob){const old=img.dataset.url;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(blob);img.src=url;img.dataset.url=url;}});}
   function formatSize(n){return n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(2)+' MB';}
+
+  // Branded calendar replaces the browser-native date popup.
+  function initProjectDatePicker(){
+    const input=$('[data-field="project_date"]');
+    if(!input)return;
+    input.type='text';input.readOnly=true;input.placeholder=isArabic?'اختر تاريخ المشروع':'Choose project date';
+    input.classList.add('custom-date-input');
+    const wrap=document.createElement('div');wrap.className='date-picker-wrap';
+    input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='date-picker-trigger';trigger.setAttribute('aria-label',isArabic?'فتح التقويم':'Open calendar');trigger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg>';wrap.appendChild(trigger);
+    const pop=document.createElement('div');pop.className='date-picker-popover';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label',isArabic?'اختيار تاريخ المشروع':'Choose project date');wrap.appendChild(pop);
+    let view=new Date();const current=()=>input.value?new Date(input.value+'T12:00:00'):new Date();
+    function draw(){
+      const year=view.getFullYear(),month=view.getMonth();
+      const locale=isArabic?'ar-EG':'en-US';
+      const title=new Intl.DateTimeFormat(locale,{month:'long',year:'numeric'}).format(view);
+      const weekdays=Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(locale,{weekday:'short'}).format(new Date(2024,0,7+i)));
+      const first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
+      const selected=input.value;
+      let cells='';
+      for(let i=0;i<first;i++)cells+='<span class="calendar-empty"></span>';
+      for(let day=1;day<=days;day++){
+        const date=new Date(year,month,day),iso=[year,String(month+1).padStart(2,'0'),String(day).padStart(2,'0')].join('-');
+        const today=new Date(),isToday=date.toDateString()===today.toDateString();
+        cells+='<button type="button" class="calendar-day'+(iso===selected?' selected':'')+(isToday?' today':'')+'" data-date="'+iso+'">'+day+'</button>';
+      }
+      pop.innerHTML='<div class="calendar-head"><button type="button" class="calendar-month-nav" data-month="-1">'+(isArabic?'السابق':'Prev')+'</button><strong>'+title+'</strong><button type="button" class="calendar-month-nav" data-month="1">'+(isArabic?'التالي':'Next')+'</button></div><div class="calendar-weekdays">'+weekdays.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="calendar-days">'+cells+'</div><div class="calendar-footer"><button type="button" class="calendar-today">'+(isArabic?'اليوم':'Today')+'</button><button type="button" class="calendar-clear">'+(isArabic?'مسح':'Clear')+'</button></div>';
+      pop.dir=isArabic?'rtl':'ltr';
+    }
+    function open(){const d=current();view=new Date(d.getFullYear(),d.getMonth(),1);draw();pop.hidden=false;trigger.setAttribute('aria-expanded','true');}
+    function close(){pop.hidden=true;trigger.setAttribute('aria-expanded','false');}
+    input.addEventListener('click',()=>pop.hidden?open():close());
+    trigger.addEventListener('click',()=>pop.hidden?open():close());
+    pop.addEventListener('click',e=>{
+      const nav=e.target.closest('[data-month]');
+      if(nav){view.setMonth(view.getMonth()+Number(nav.dataset.month));draw();return;}
+      const day=e.target.closest('[data-date]');
+      if(day){input.value=day.dataset.date;input.dispatchEvent(new Event('change',{bubbles:true}));close();return;}
+      if(e.target.closest('.calendar-today')){const d=new Date();input.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');input.dispatchEvent(new Event('change',{bubbles:true}));close();return;}
+      if(e.target.closest('.calendar-clear')){input.value='';input.dispatchEvent(new Event('change',{bubbles:true}));close();}
+    });
+    document.addEventListener('click',e=>{if(!wrap.contains(e.target))close();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  }
+  initProjectDatePicker();
+
   document.querySelectorAll('[data-field]').forEach(el=>{el.value=val(el.dataset.field);const save=()=>{draft.answers[el.dataset.field]=el.value;saveDraft();};el.addEventListener('input',save);el.addEventListener('change',save);});
   applyLanguage();$('#exportBtn').addEventListener('click',exportBrief);
   $('#startBtn').addEventListener('click',showWorkspace);$('#resetBtn').addEventListener('click',async()=>{if(!confirm(isArabic?'هل تريد حذف كل الإجابات والصور المحفوظة والبدء من جديد؟':'Reset all saved answers and images?'))return;localStorage.removeItem(STORE);localStorage.removeItem('brandBriefPendingSubmission');try{const db=await openDB();db.transaction('images','readwrite').objectStore('images').clear();}catch(e){}fileCache.clear();draft={answers:{prepared_by:STUDIO_NAME},files:{},current:0};current=0;document.querySelectorAll('[data-field]').forEach(el=>el.value=el.dataset.field==='prepared_by'?STUDIO_NAME:'');saveDraft();$('#startBtn').textContent=isArabic?'ابدأ تعبئة البريف':'START THE BRIEF';alert(isArabic?'تم مسح المسودة المحلية.':'Local draft reset.');});$('#backCover').addEventListener('click',()=>{$('#workspace').classList.add('hidden');$('#intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
