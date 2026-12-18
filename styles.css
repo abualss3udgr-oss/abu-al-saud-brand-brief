@@ -160,3 +160,6 @@ html[dir="rtl"] .intro-grid > .intro-copy p:not(.arabic){
     justify-self:stretch;
   }
 }
+
+/* Slightly reduce the red period at the end of the main BRIEF heading */
+.intro h1 .red-period{font-size:.78em}
