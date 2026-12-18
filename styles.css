@@ -259,3 +259,74 @@ html[dir="rtl"] input[type="date"]{
 .calendar-footer button:hover{background:#fff0f0;border-radius:6px}
 html[dir="ltr"] .date-picker-popover{direction:ltr}
 @media(max-width:580px){.date-picker-popover{width:min(320px,calc(100vw - 36px))}}
+
+
+/* Mobile layout refinement: use the screen width better and improve readability */
+@media (max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{font-size:15px;-webkit-text-size-adjust:100%}
+  .shell{width:100%;max-width:100%;padding-inline:18px}
+  .topline{min-height:32px;height:auto;padding:8px 18px;font-size:9px;letter-spacing:1.2px}
+  .site-header{height:72px;gap:12px}
+  .wordmark-copy{font-size:17px}
+  .wordmark-copy small{font-size:9px;letter-spacing:1.5px}
+  .lang-btn{min-height:40px;padding:9px 13px;font-size:12px}
+  .intro{padding:38px 0 28px}
+  .intro-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 0}
+  .intro-grid>div:first-child{min-width:0}
+  .intro h1{font-size:clamp(52px,13.5vw,68px);line-height:.94;letter-spacing:-2.8px}
+  .intro-copy{min-width:0;padding:20px 0 0;border-top:1px solid var(--line)}
+  .intro-copy h2{font-size:clamp(23px,6.4vw,30px);line-height:1.35}
+  .intro-copy p,.intro-copy p.arabic{font-size:15px!important;line-height:1.9}
+  .cover-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;padding-top:24px;padding-bottom:24px}
+  .cover-fields label{display:block;min-width:0}
+  .cover-fields input{width:100%;min-width:0;min-height:46px;font-size:15px}
+  .intro-footer{font-size:12px;line-height:1.9}
+  .cover-controls{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  .cover-controls button,.cover-controls .primary-btn{width:100%;min-height:50px;font-size:14px}
+  .workspace{padding-top:22px;gap:20px}
+  .sidebar{padding-bottom:14px!important}
+  .sidebar nav{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:3px 1px 10px;scrollbar-width:thin}
+  .nav-item{flex:0 0 auto;min-width:132px;min-height:46px;scroll-snap-align:start;font-size:12px}
+  .form-panel{min-width:0;width:100%}
+  .form-top{gap:10px}
+  .section-heading{padding-bottom:20px}
+  .section-heading h1{font-size:clamp(25px,7vw,32px);line-height:1.35}
+  .section-heading p{font-size:14px;line-height:1.85}
+  .fields-grid{grid-template-columns:minmax(0,1fr);gap:17px}
+  .field,.field.full{min-width:0;grid-column:auto}
+  .field label,.field legend{font-size:14px}
+  .field input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  .field textarea,.field select{width:100%;min-width:0;min-height:48px;padding:12px;font-size:15px}
+  .field textarea{min-height:112px}
+  .choice-grid,.choice-grid.single{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .choice{min-width:0;min-height:48px;padding:11px 9px;font-size:13px;line-height:1.5}
+  .upload-box{padding:14px}
+  .file-list{grid-template-columns:minmax(0,1fr);gap:10px}
+  .file-card{min-width:0}
+  .form-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+  .form-actions button{min-width:0;width:100%;min-height:48px;padding:12px 8px;font-size:13px}
+  .form-actions #stepHint{grid-column:1/-1;grid-row:1;font-size:11px;line-height:1.7}
+  .review{min-width:0}
+  .review-head h1{font-size:clamp(28px,8vw,36px);line-height:1.3}
+  .review-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .review-actions button{width:100%;min-width:0;min-height:46px;padding:10px 7px;font-size:12px}
+  .review-cover{padding:22px 18px}
+  .review-cover h2{font-size:clamp(23px,7vw,30px);overflow-wrap:anywhere}
+  .review-answer{grid-template-columns:1fr;gap:5px;padding:13px 0}
+  .submit-panel{padding:18px;gap:14px}
+  .submit-panel h2{font-size:20px;line-height:1.5}
+  .submit-panel p{font-size:13px;line-height:1.8}
+  .submit-panel button{min-height:50px}
+  .page-footer{gap:8px;padding:18px 0;font-size:9px}
+  .date-picker-popover{position:absolute;inset-inline:0;width:100%;max-width:340px;margin-inline:auto;padding:13px}
+}
+@media (max-width:380px){
+  .shell{padding-inline:14px}
+  .topline{padding-inline:14px}
+  .wordmark-copy{font-size:15px}
+  .intro h1{font-size:50px;letter-spacing:-2.4px}
+  .choice-grid,.choice-grid.single{grid-template-columns:1fr}
+  .review-actions{grid-template-columns:1fr}
+  .nav-item{min-width:118px}
+}
