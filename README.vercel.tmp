@@ -1,0 +1,32 @@
+# Brand Identity Brief — client onboarding website
+
+A responsive bilingual (English/Arabic) web version of the supplied 12-page Brand Identity Brief. The site includes a cover, 11 questionnaire sections, automatic local draft saving, browser refresh recovery, reference-image attachments, a review screen, browser print / Save as PDF, optional Supabase submission, and a password-protected studio dashboard.
+
+## Run locally
+
+Open `index.html` in a modern browser. The form and local autosave work without a backend. Supabase features require the setup below. For the best local testing experience, serve the folder with any static server (for example `python -m http.server 8000`).
+
+## Free publishing with Netlify
+
+1. Create a free Supabase project at https://supabase.com/.
+2. In Supabase → SQL Editor, run `supabase/schema.sql`.
+3. In Supabase → Project Settings → API, copy the Project URL and `anon` / publishable key.
+4. Paste them into `config.js` as `supabaseUrl` and `supabaseAnonKey`. Do not use a `service_role` / secret key in the browser.
+5. In Supabase → Authentication → Users, create a user for yourself. Use this account to sign in at `/admin.html`.
+6. In Netlify, choose **Add new site → Deploy manually**, then drag the entire `brand-identity-brief` folder (or deploy this folder from Git).
+7. Send clients the published root URL. Keep `/admin.html` private; only authenticated users can read submissions.
+
+## What is saved and where
+
+- Text answers and current section: browser `localStorage`, saved on every input/change. This restores the draft on refresh on the same browser/device.
+- Image references: browser `IndexedDB` while the client is filling the form. Images upload to the private Supabase Storage bucket on submission.
+- Submitted briefs: Supabase table `brief_submissions`. Anonymous visitors can insert, but only authenticated dashboard users can read.
+- PDF: the review screen's **Download / Print PDF** button opens the browser print dialog. Choose **Save as PDF**.
+
+## Important limitations / production notes
+
+- Browser-local drafts are not shared between devices and can be lost if the user clears browser data or uses private browsing. The submitted copy is stored centrally once Supabase is configured and submission succeeds.
+- A user must remain on the same browser/device to resume an unsubmitted local draft.
+- The Supabase SQL policies intentionally allow public submissions and reference-image uploads. Add CAPTCHA / rate limiting before broad public use to reduce spam. Consider stricter file scanning and quotas if the form is widely distributed.
+- The dashboard currently lists and displays stored answers and generates temporary links for uploaded images. Create a Supabase Auth user for each authorized studio operator; do not expose credentials in the client form.
+- The supplied PDF labels its content in 12 pages: cover + 11 content sections. This website keeps that content order and translates labels for the interface.
