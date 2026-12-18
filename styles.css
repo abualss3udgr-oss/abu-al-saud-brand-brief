@@ -370,3 +370,16 @@ html[dir="rtl"] .review-head .eyebrow{letter-spacing:0}
   .review-head h1{font-size:clamp(29px,8vw,38px);line-height:1.45;margin:12px 0 6px}
   .review-head p{font-size:12px}
 }
+
+
+/* Brand typography: use the installed identity fonts when available. */
+@font-face{font-family:"Qahwa Arabic";src:local("Qahwa Arabic"),local("Qahwa Arabic Medium");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Berlin Sans FB";src:local("Berlin Sans FB"),local("Berlin Sans FB Regular");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Berlin Sans FB";src:local("Berlin Sans FB Bold");font-style:normal;font-weight:700 900;font-display:swap}
+html[dir="rtl"] body{font-family:var(--arabic),Arial,sans-serif}
+html[dir="ltr"] body{font-family:var(--font),Arial,sans-serif}
+html[dir="rtl"] button,html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{font-family:var(--arabic),Arial,sans-serif}
+html[dir="ltr"] button,html[dir="ltr"] input,html[dir="ltr"] textarea,html[dir="ltr"] select{font-family:var(--font),Arial,sans-serif}
+html[dir="ltr"] .primary-btn,html[dir="ltr"] .secondary-btn,html[dir="ltr"] .lang-btn,html[dir="ltr"] .nav-item{font-family:var(--font),Arial,sans-serif}
+html[dir="rtl"] .primary-btn,html[dir="rtl"] .secondary-btn,html[dir="rtl"] .lang-btn,html[dir="rtl"] .nav-item{font-family:var(--arabic),Arial,sans-serif}
+@media print{html[dir="rtl"] body{font-family:var(--arabic),Arial,sans-serif}html[dir="ltr"] body{font-family:var(--font),Arial,sans-serif}}
