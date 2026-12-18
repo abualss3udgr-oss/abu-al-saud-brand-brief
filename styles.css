@@ -373,9 +373,6 @@ html[dir="rtl"] .review-head .eyebrow{letter-spacing:0}
 
 
 /* Brand typography: use the installed identity fonts when available. */
-@font-face{font-family:"Qahwa Arabic";src:local("Qahwa Arabic"),local("Qahwa Arabic Medium");font-style:normal;font-weight:400 900;font-display:swap}
-@font-face{font-family:"Berlin Sans FB";src:local("Berlin Sans FB"),local("Berlin Sans FB Regular");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Berlin Sans FB";src:local("Berlin Sans FB Bold");font-style:normal;font-weight:700 900;font-display:swap}
 html[dir="rtl"] body{font-family:var(--arabic),Arial,sans-serif}
 html[dir="ltr"] body{font-family:var(--font),Arial,sans-serif}
 html[dir="rtl"] button,html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{font-family:var(--arabic),Arial,sans-serif}
