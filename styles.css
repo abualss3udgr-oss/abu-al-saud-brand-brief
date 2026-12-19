@@ -393,3 +393,26 @@ html[dir="rtl"] .wordmark-copy,html[dir="rtl"] .wordmark-copy *,html[dir="rtl"] 
  html[dir="rtl"] body,html[dir="rtl"] body *{font-family:'Qahwa Arabic',Tahoma,Arial,sans-serif!important}
  html[dir="ltr"] body,html[dir="ltr"] body *{font-family:'Berlin Sans FB',Arial,sans-serif!important}
 }
+
+
+/* Fix: keep the file input in normal flow so it cannot cover image controls. */
+.upload-box input[type="file"]{
+  position:static !important;
+  inset:auto !important;
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  opacity:1 !important;
+  z-index:auto !important;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+.file-list,
+.file-card,
+.file-card button,
+.file-card input{
+  position:relative;
+  z-index:1;
+  pointer-events:auto;
+}
